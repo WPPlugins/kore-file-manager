@@ -1,0 +1,73 @@
+/* Kore application headers: Forms / Builder design system. */
+.kore-shell.wrap {box-sizing:border-box;width:auto;max-width:1400px;margin:24px 28px 0 8px;padding:0}
+.kore-shell .kore-header,.kd-page .kore-header {display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:62px;padding:12px 18px;margin:0 0 28px;border:0;border-radius:0;background:linear-gradient(135deg,#7c3aed 0%,#a855f7 50%,#ec4899 100%);box-shadow:0 10px 15px #00000019;color:#fff;position:relative;overflow:visible;box-sizing:border-box;font-family:Arial,sans-serif}
+.kore-header .kore-logo {display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:0!important;padding:0!important;font:700 21px/1.25 Arial,sans-serif!important;letter-spacing:0!important;color:#fff!important}
+.kore-header .kore-logo>span:not(.kore-mark){color:#fff!important}
+.kore-header .kore-mark {display:inline-flex;align-items:center;justify-content:center;padding:4px 6px;background:#fff;color:#7c3aed!important;border-radius:0;font:900 12px/1 Arial,sans-serif;letter-spacing:.03em;min-height:22px;box-shadow:0 2px 8px #00000019}
+.kore-header .kore-version {font:500 12px/1.3 Arial,sans-serif;padding:4px 8px;border-radius:4px;background:#ffffff24;color:#ffffffc9!important;white-space:nowrap}
+.kore-header .kore-actions {position:relative;flex-shrink:0}
+.kore-header .kore-actions summary {cursor:pointer;list-style:none;color:white;font-size:24px;line-height:1;padding:7px;border:1px solid transparent}
+.kore-header .kore-actions summary::-webkit-details-marker {display:none}
+.kore-header .kore-actions nav {position:absolute;right:0;top:100%;width:200px;background:white;border:1px solid #e4e6ed;border-radius:6px;padding:6px;box-shadow:0 10px 24px #0003;z-index:100}
+.kore-header .kore-actions nav a {display:block;padding:10px 12px;font:500 13px/1.4 Arial,sans-serif;color:#28364a;text-decoration:none}
+.kore-header .kore-actions nav a:hover {background:#f3efff;color:#6331ba}
+.kore-header :focus-visible {outline:2px solid white;outline-offset:3px}
+.kore-header nav a:focus-visible {outline-color:#7c3aed}
+.kforms-admin .k-admin-header,.kbuilder-admin .k-admin-header {min-height:62px;box-sizing:border-box}
+.k-admin-header .kore-wordmark {width:auto!important;min-width:51px!important;height:22px!important;padding:4px 6px!important;box-sizing:border-box}
+.k-admin-header .kore-wordmark span {font:900 12px/1 Arial,sans-serif!important;letter-spacing:.03em!important}
+@media(max-width:650px){.kore-shell.wrap{margin:20px 12px 0 2px}.kore-header .kore-logo{font-size:18px!important}.kore-shell .kore-header,.kd-page .kore-header{gap:10px;padding:12px}.kore-header .kore-version{font-size:10px}}
+
+/* One shared layout contract for every Kore application page. */
+.wrap.kore-shell,.wrap.kforms-admin,.wrap.kbuilder-admin,.wrap.kd-page {box-sizing:border-box!important;width:auto!important;max-width:1400px!important;margin:24px 28px 0 8px!important;padding:0!important}
+.wrap .kore-header {box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important;gap:16px!important;width:100%!important;height:64px!important;min-height:64px!important;max-height:64px!important;margin:0 0 28px!important;padding:0 18px!important;border:0!important;overflow:visible!important}
+.wrap .kore-header .kore-logo {display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:10px!important;margin:0!important;padding:0!important;font:700 21px/24px Arial,sans-serif!important;letter-spacing:0!important;min-width:0!important}
+.wrap .kore-header .kore-mark {box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 56px!important;width:56px!important;min-width:56px!important;max-width:56px!important;height:24px!important;min-height:24px!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:#fff!important;color:#7c3aed!important;font:900 12px/24px Arial,sans-serif!important;letter-spacing:.36px!important;box-shadow:0 2px 8px #00000019!important}
+.wrap .kore-header .kore-version {flex-shrink:0!important;margin:0!important;font:500 12px/16px Arial,sans-serif!important;padding:4px 8px!important;border-radius:4px!important}
+.wrap .kore-header .kore-title {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.wrap .kore-header .k-hamburger {box-sizing:border-box;flex-shrink:0;width:32px;height:32px;padding:7px;display:flex;flex-direction:column;justify-content:space-between;background:transparent;border:0;cursor:pointer}
+.wrap .kore-header .k-hamburger span {position:static;display:block;width:18px;height:2px;background:white;transform:none}
+@media(max-width:650px){.wrap.kore-shell,.wrap.kforms-admin,.wrap.kbuilder-admin,.wrap.kd-page{margin:20px 12px 0 2px!important}.wrap .kore-header{padding:0 12px!important;gap:10px!important}.wrap .kore-header .kore-logo{font-size:18px!important}.wrap .kore-header .kore-version{font-size:10px!important}}
+
+/* Shared per-tool palette: headers and library cards use the same identity. */
+.kore-header[data-kore-tool="tools"],.kt-app[data-kore-tool="tools"]{--kore-tool-color:#334155;--kore-tool-light:#475569}
+.kore-header[data-kore-tool="kore-file-manager"],.kt-app[data-kore-tool="kore-file-manager"]{--kore-tool-color:#1d4ed8;--kore-tool-light:#3b82f6}
+.kore-header[data-kore-tool="site-navigator"],.kt-app[data-kore-tool="site-navigator"]{--kore-tool-color:#0e7490;--kore-tool-light:#0891b2}
+.kore-header[data-kore-tool="redirects"],.kt-app[data-kore-tool="redirects"]{--kore-tool-color:#c2410c;--kore-tool-light:#ea580c}
+.kore-header[data-kore-tool="dashboard-widgets"],.kt-app[data-kore-tool="dashboard-widgets"]{--kore-tool-color:#0f766e;--kore-tool-light:#14b8a6}
+.kore-header[data-kore-tool="forms"],.kt-app[data-kore-tool="forms"]{--kore-tool-color:#15803d;--kore-tool-light:#22c55e}
+.kore-header[data-kore-tool="builder"],.kt-app[data-kore-tool="builder"]{--kore-tool-color:#7c3aed;--kore-tool-light:#a855f7}
+.kore-header[data-kore-tool="roadmap"],.kt-app[data-kore-tool="roadmap"]{--kore-tool-color:#be123c;--kore-tool-light:#f43f5e}
+.kore-header[data-kore-tool="media"],.kt-app[data-kore-tool="media"]{--kore-tool-color:#4f46e5;--kore-tool-light:#818cf8}
+.kore-header[data-kore-tool="snippets"],.kt-app[data-kore-tool="snippets"]{--kore-tool-color:#a16207;--kore-tool-light:#eab308}
+.wrap .kore-header[data-kore-tool]{background:linear-gradient(135deg,var(--kore-tool-color,#334155),var(--kore-tool-light,#475569))!important}
+.wrap .kore-header[data-kore-tool] .kore-mark{color:var(--kore-tool-color,#334155)!important}
+.kt-dashboard .kt-app[data-kore-tool]{border-top:3px solid var(--kore-tool-color,#334155)}
+.kt-dashboard .kt-app[data-kore-tool] .kt-app-icon{background:linear-gradient(135deg,var(--kore-tool-color,#334155),var(--kore-tool-light,#475569));color:#fff}
+.kt-dashboard .kt-app[data-kore-tool] .kt-app-icon .dashicons{color:#fff}
+.kt-dashboard .kt-app[data-kore-tool] .kt-button:not(.kt-button-secondary){background:var(--kore-tool-color,#334155);border-color:var(--kore-tool-color,#334155);color:#fff}
+.kt-dashboard .kt-app[data-kore-tool] .kt-button:not(.kt-button-secondary):hover{filter:brightness(.9)}
+.kt-dashboard .kt-app[data-kore-tool] .kt-app-icon{filter:none;opacity:1}
+
+/* Shared application spacing: 20px sections, 16px text gaps, 12px controls. */
+.wrap .kore-header{margin-bottom:20px!important}
+.wrap.kforms-admin,.wrap.kbuilder-admin{--k-spacing-xl:20px;--k-spacing-lg:20px;--k-spacing-md:16px;--k-spacing-sm:12px}
+.kt-dashboard .kt-intro{padding:0;margin:0}
+.kt-dashboard .kt-library-bar{padding:12px 0}
+.kt-dashboard .kt-library-note{margin:16px 0 12px}
+.kt-dashboard .kt-grid{gap:20px}
+.kt-dashboard .kt-app{padding:20px}
+.kn-app .kn-intro{padding:0;margin:0 0 20px}
+.kn-app .kn-intro p,.kr-app .kr-intro p{margin:0 0 8px}
+.kn-app .kn-workspace,.kr-app .kr-layout,.kd-page .kd-page-grid{gap:20px}
+.kn-app .kn-toolbar{padding:12px 0}
+.kn-app .kn-message,.kr-app .kr-message{margin:12px 0}
+.kn-app .kn-panel-heading,.kn-app .kn-details,.kr-app .kr-bar,.kr-app .kr-form{padding:20px}
+.kr-app .kr-intro{margin:0 0 20px}
+.kore-fm .kore-fm-hint{margin:0 0 16px}
+.kd-page>.kd-muted{margin:0 0 16px}
+.kd-page .kd-page-grid{margin-top:20px}
+.kd-page .kd-card{padding:20px}
+.kd-page .kd-card>h2{margin:0 0 16px;padding-bottom:12px}
+.wrap.kore-shell>p{margin-top:0;margin-bottom:16px}
+.kforms-admin .k-offcanvas-section,.kbuilder-admin .k-offcanvas-section{margin-bottom:20px}
